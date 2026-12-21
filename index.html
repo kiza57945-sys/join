@@ -1,13 +1,28 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1428">
 <title>دعوة إلى ZenoChat</title>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#fff;font-family:sans-serif;text-align:center">
-<div style="padding:24px"><h1>ZenoChat</h1><p>تمت دعوتك للانضمام إلى محادثة 🎉</p>
-<a id="o" style="display:block;margin:12px;padding:16px 28px;border-radius:14px;background:#2d7cff;color:#fff;text-decoration:none">فتح في التطبيق</a>
-<a href="https://github.com/kiza57945-sys/tyo/releases/latest/download/ZenoChat.apk" style="display:block;margin:12px;padding:14px 28px;border-radius:14px;background:#263340;color:#fff;text-decoration:none">لا تملك التطبيق؟ حمّله</a></div>
+<meta property="og:title" content="دعوة إلى ZenoChat"><meta property="og:description" content="تمت دعوتك للانضمام. اضغط للانضمام.">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#0a1428,#0d2457);color:#eef3ff;font-family:system-ui,sans-serif;text-align:center}
+.card{width:min(360px,92vw);padding:28px 22px;border-radius:24px;background:#142547;border:1px solid #21386a;box-shadow:0 12px 40px #0008}
+img{width:84px;height:84px;border-radius:22px;margin-bottom:10px}
+h1{margin:6px 0;font-size:26px}p{color:#8da2c8;margin:6px 0 20px}
+a{display:block;padding:15px;border-radius:16px;text-decoration:none;font-weight:700;margin:10px 0}
+.p{background:linear-gradient(90deg,#2f8cff,#27c4f5);color:#fff}.s{background:#1b3260;color:#eef3ff}
+small{color:#8da2c8;display:block;margin-top:12px}
+</style></head><body><div class="card">
+<img src="icon.svg" alt="">
+<h1>ZenoChat</h1><p>تمت دعوتك للانضمام إلى محادثة 🎉</p>
+<a class="p" id="o" href="#">فتح في التطبيق</a>
+<a class="s" id="d" href="https://github.com/kiza57945-sys/tyo/releases/latest/download/ZenoChat.apk">لا تملك التطبيق؟ حمّله</a>
+<small>بعد التثبيت، ارجع واضغط على الرابط مرة أخرى</small></div>
 <script>
 var c=(new URLSearchParams(location.search).get("c")||location.hash.slice(1)).replace(/[^A-Za-z0-9_-]/g,"");
+var apk="https://github.com/kiza57945-sys/tyo/releases/latest/download/ZenoChat.apk";
 var android=/Android/i.test(navigator.userAgent);
-var u=android?"intent://join/"+c+"#Intent;scheme=zenochat;package=com.zenochat.app;end":"zenochat://join/"+c;
+// fallback يمنع التحويل إلى Google Play (التطبيق غير موجود فيه)
+var u=android?"intent://join/"+c+"#Intent;scheme=zenochat;S.browser_fallback_url="+encodeURIComponent(location.href.split("#")[0]+"#nofb")+";end":"zenochat://join/"+c;
 document.getElementById("o").href=u;
-if(c)setTimeout(function(){location.href=u},300);
+if(c&&location.hash!=="#nofb")setTimeout(function(){location.href=u},300);
 </script></body></html>
